@@ -45,6 +45,7 @@
                         'slide-in': 'slideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
                         'fade-up': 'fadeUp 0.45s ease-out',
                         'wiggle': 'wiggle 0.5s ease-in-out',
+                        'bell-ring': 'bellRing 0.6s ease-in-out',
                     },
                     keyframes: {
                         floatUp: {
@@ -76,6 +77,14 @@
                         wiggle: {
                             '0%,100%': { transform: 'rotate(0deg)' },
                             '25%': { transform: 'rotate(-3deg)' },
+                            '75%': { transform: 'rotate(3deg)' },
+                        },
+                        bellRing: {
+                            '0%,100%': { transform: 'rotate(0deg)' },
+                            '15%': { transform: 'rotate(18deg)' },
+                            '30%': { transform: 'rotate(-14deg)' },
+                            '45%': { transform: 'rotate(10deg)' },
+                            '60%': { transform: 'rotate(-6deg)' },
                             '75%': { transform: 'rotate(3deg)' },
                         },
                     },
@@ -132,7 +141,6 @@
             line-height: 1.7;
         }
 
-        /* 柔和背景装饰 */
         .bg-decor {
             position: fixed;
             inset: 0;
@@ -178,7 +186,6 @@
             opacity: 0.5;
         }
 
-        /* 柔和网格纹理 */
         .bg-texture {
             position: fixed;
             inset: 0;
@@ -192,7 +199,6 @@
             -webkit-mask-image: radial-gradient(ellipse 65% 55% at center, black 18%, transparent 72%);
         }
 
-        /* 卡片 */
         .card {
             background: #ffffff;
             border: 1px solid #f0e8df;
@@ -224,7 +230,6 @@
             border-radius: 2px;
         }
 
-        /* 输入框 */
         .input-warm {
             background: #fdfaf7;
             border: 1.5px solid #f0e8df;
@@ -246,7 +251,6 @@
             color: #c4b8a8;
         }
 
-        /* 选择框 */
         .select-warm {
             background: #fdfaf7;
             border: 1.5px solid #f0e8df;
@@ -275,7 +279,6 @@
             color: #4a4036;
         }
 
-        /* 日期输入 */
         .date-warm {
             background: #fdfaf7;
             border: 1.5px solid #f0e8df;
@@ -302,7 +305,32 @@
             opacity: 0.8;
         }
 
-        /* 按钮 */
+        .time-warm {
+            background: #fdfaf7;
+            border: 1.5px solid #f0e8df;
+            color: #4a4036;
+            border-radius: 14px;
+            padding: 11px 16px;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s ease;
+            font-family: 'Nunito', 'system-ui', sans-serif;
+            cursor: pointer;
+        }
+        .time-warm:focus {
+            border-color: #f0977c;
+            box-shadow: 0 0 0 4px rgba(240, 151, 124, 0.08), 0 0 0 1px rgba(240, 151, 124, 0.2);
+            background: #fff;
+        }
+        .time-warm::-webkit-calendar-picker-indicator {
+            cursor: pointer;
+            opacity: 0.5;
+            transition: opacity 0.2s;
+        }
+        .time-warm:hover::-webkit-calendar-picker-indicator {
+            opacity: 0.8;
+        }
+
         .btn-warm {
             display: inline-flex;
             align-items: center;
@@ -370,7 +398,48 @@
             border-radius: 12px;
         }
 
-        /* 日历格子 */
+        /* Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .toggle-slider {
+            position: absolute;
+            inset: 0;
+            background: #e8e0d8;
+            border-radius: 24px;
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+        }
+        .toggle-slider::before {
+            content: '';
+            position: absolute;
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background: #fff;
+            border-radius: 50%;
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+        }
+        .toggle-switch input:checked+.toggle-slider {
+            background: #f0977c;
+            box-shadow: 0 2px 8px rgba(240, 151, 124, 0.3);
+        }
+        .toggle-switch input:checked+.toggle-slider::before {
+            transform: translateX(20px);
+        }
+
         .cal-cell-warm {
             width: 34px;
             height: 34px;
@@ -429,8 +498,25 @@
             background: #8cbda5;
             border-radius: 50%;
         }
+        .cal-cell-warm.reminder-cell::before {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 4px;
+            background: #d4a853;
+            border-radius: 50%;
+            box-shadow: 0 0 4px rgba(212, 168, 83, 0.5);
+            animation: gentlePulse 2s ease-in-out infinite;
+        }
+        .cal-cell-warm.reminder-cell.reminder-triggered-cell::before {
+            background: #bfb5a8;
+            animation: none;
+            box-shadow: none;
+        }
 
-        /* 待办项 */
         .todo-row-warm {
             display: flex;
             align-items: center;
@@ -466,8 +552,14 @@
             text-decoration-thickness: 2px;
             background: #fafcf9;
         }
+        .todo-row-warm.reminder-active-row {
+            background: #fffef9;
+            border-left-color: #d4a853;
+        }
+        .todo-row-warm.reminder-active-row.completed-warm {
+            background: #fafcf9;
+        }
 
-        /* 进度条 */
         .progress-track-warm {
             height: 6px;
             background: #f5f0ea;
@@ -494,7 +586,6 @@
             border-radius: 10px;
         }
 
-        /* 番茄钟 */
         .pomodoro-display-warm {
             font-family: 'Nunito', 'system-ui', sans-serif;
             font-size: 2.5rem;
@@ -511,7 +602,6 @@
             color: #8cbda5;
         }
 
-        /* Toast */
         .toast-warm {
             position: fixed;
             top: 20px;
@@ -532,6 +622,47 @@
             font-family: 'Nunito', 'system-ui', sans-serif;
         }
 
+        .reminder-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .reminder-badge.active {
+            background: #fef9f0;
+            color: #d4a853;
+            border: 1px solid #fef0d8;
+        }
+        .reminder-badge.active:hover {
+            background: #fef3e0;
+            border-color: #e8c878;
+            color: #c49540;
+        }
+        .reminder-badge.triggered {
+            background: #f8f8f6;
+            color: #bfb5a8;
+            border: 1px solid #e8e4dc;
+        }
+        .reminder-badge.none {
+            background: transparent;
+            color: #d8cfc4;
+            border: 1px solid transparent;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .todo-row-warm:hover .reminder-badge.none {
+            opacity: 1;
+            border-color: #e8e0d8;
+            background: #fdfaf7;
+        }
+
         @media (max-width: 768px) {
             .cal-cell-warm {
                 width: 28px;
@@ -547,12 +678,22 @@
             }
             .todo-row-warm {
                 padding: 10px 14px;
+                gap: 8px;
+            }
+            .reminder-badge {
+                font-size: 9px;
+                padding: 2px 5px;
+                border-radius: 6px;
+            }
+            .reminder-badge.none {
+                opacity: 0.6;
+                border-color: #e8e0d8;
+                background: #fdfaf7;
             }
         }
     </style>
 </head>
 <body>
-    <!-- 背景装饰 -->
     <div class="bg-decor">
         <div class="orb"></div>
         <div class="orb"></div>
@@ -561,24 +702,18 @@
     </div>
     <div class="bg-texture"></div>
 
-    <!-- Toast容器 -->
     <div id="toastContainer"></div>
 
-    <!-- 主容器 -->
     <div class="relative z-10 max-w-6xl mx-auto px-3 py-4 md:px-5 md:py-6">
-        <!-- 标题区 -->
         <header class="text-center mb-6 md:mb-8 animate-float-up">
             <h1 class="text-[clamp(1.4rem,4vw,2.4rem)] font-extrabold tracking-tight select-none" style="color:#4a4036;">
-                <span class="inline-block mr-2">📋</span>每日计划记录本
+                <span class="inline-block mr-2">📋</span>欢迎来到您的专属计划记录本
             </h1>
             <p class="text-sm mt-1 font-medium" style="color:#bfb5a8;">悠闲手账 · 让每一天都充满温度</p>
         </header>
 
-        <!-- 主布局 -->
         <div class="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-5">
-            <!-- 左侧栏 -->
             <aside class="space-y-4 order-2 lg:order-1">
-                <!-- 日历 -->
                 <div class="card p-4 animate-slide-in" style="animation-delay:0.05s">
                     <div class="flex justify-between items-center mb-3">
                         <h2 class="font-bold text-sm flex items-center gap-2" style="color:#4a4036;">
@@ -601,13 +736,13 @@
                         <div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>
                     </div>
                     <div id="calendarDays" class="grid grid-cols-7 gap-0.5 text-center"></div>
-                    <div class="mt-3 pt-2 border-t flex justify-around text-[10px] font-medium" style="border-color:#f5f0ea;">
+                    <div class="mt-3 pt-2 border-t flex justify-around text-[10px] font-medium flex-wrap gap-1" style="border-color:#f5f0ea;">
                         <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full inline-block" style="background:#f0977c;"></span>待办中</span>
                         <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full inline-block" style="background:#8cbda5;"></span>已完成</span>
+                        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full inline-block" style="background:#d4a853;"></span>有提醒</span>
                     </div>
                 </div>
 
-                <!-- 今日统计 -->
                 <div class="card p-4 animate-slide-in" style="animation-delay:0.1s">
                     <h2 class="font-bold text-sm mb-3 flex items-center gap-2" style="color:#4a4036;">
                         <i class="fas fa-chart-pie text-xs" style="color:#b8a5c9;"></i> 今日数据
@@ -636,10 +771,12 @@
                                 <div class="text-[10px] font-semibold" style="color:#bfb5a8;">待完成</div>
                             </div>
                         </div>
+                        <div id="todayReminderInfo" class="text-center text-[11px] font-semibold hidden" style="color:#d4a853;background:#fefcf7;border:1px solid #fef3dc;border-radius:10px;padding:6px 10px;">
+                            <i class="fas fa-bell mr-1"></i>今日有 <span id="todayReminderCount">0</span> 个提醒
+                        </div>
                     </div>
                 </div>
 
-                <!-- 番茄钟 -->
                 <div class="card p-4 animate-slide-in" style="animation-delay:0.15s">
                     <h2 class="font-bold text-sm mb-3 flex items-center gap-2" style="color:#4a4036;">
                         <i class="fas fa-clock text-xs" style="color:#d4a853;"></i> 专注时钟
@@ -662,9 +799,7 @@
                 </div>
             </aside>
 
-            <!-- 右侧主栏 -->
             <main class="space-y-4 order-1 lg:order-2">
-                <!-- 添加计划 -->
                 <div class="card p-4 md:p-5 animate-fade-up" style="animation-delay:0.08s">
                     <h2 class="font-bold text-sm md:text-base mb-3 flex items-center gap-2" style="color:#4a4036;">
                         <i class="fas fa-plus-circle" style="color:#8cbda5;"></i> 添加新计划
@@ -697,6 +832,21 @@
                                 </select>
                             </div>
                         </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <div class="flex items-center gap-2">
+                                <label class="toggle-switch" title="开启提醒">
+                                    <input type="checkbox" id="reminderToggle">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                                <span class="text-[11px] font-semibold" style="color:#8c7b6e;user-select:none;cursor:pointer;" onclick="document.getElementById('reminderToggle').click();">
+                                    <i class="fas fa-bell mr-1" style="color:#d4a853;"></i>设置提醒
+                                </span>
+                            </div>
+                            <div id="reminderTimeWrap" class="hidden transition-all duration-300" style="min-width:110px;">
+                                <input type="time" id="reminderTimeInput" class="time-warm" value="09:00" title="提醒时间">
+                            </div>
+                            <span id="reminderPreview" class="text-[11px] font-semibold hidden" style="color:#d4a853;"></span>
+                        </div>
                         <div class="flex gap-2">
                             <input id="todoInput" type="text" placeholder="输入计划内容，按回车键添加~"
                             class="input-warm flex-1" autocomplete="off">
@@ -707,7 +857,6 @@
                     </div>
                 </div>
 
-                <!-- 搜索与操作栏 -->
                 <div class="card p-3 md:p-4 animate-fade-up flex flex-wrap items-center gap-3" style="animation-delay:0.12s">
                     <div class="flex-1 min-w-[160px] relative">
                         <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-xs" style="color:#bfb5a8;"></i>
@@ -738,7 +887,6 @@
                     </div>
                 </div>
 
-                <!-- 计划列表 -->
                 <div id="todoList" class="space-y-4">
                     <div class="card p-12 text-center animate-fade-up" style="color:#bfb5a8;">
                         <p class="text-5xl mb-4">📝</p>
@@ -768,6 +916,8 @@
             const todayTotal = document.getElementById('todayTotal');
             const todayCompleted = document.getElementById('todayCompleted');
             const todayPending = document.getElementById('todayPending');
+            const todayReminderInfo = document.getElementById('todayReminderInfo');
+            const todayReminderCount = document.getElementById('todayReminderCount');
             const clearCompleted = document.getElementById('clearCompleted');
             const prevMonth = document.getElementById('prevMonth');
             const nextMonth = document.getElementById('nextMonth');
@@ -784,8 +934,12 @@
             const pomodoroPause = document.getElementById('pomodoroPause');
             const pomodoroReset = document.getElementById('pomodoroReset');
             const pomodoroPresets = document.querySelectorAll('.pomodoro-preset');
+            const reminderToggle = document.getElementById('reminderToggle');
+            const reminderTimeInput = document.getElementById('reminderTimeInput');
+            const reminderTimeWrap = document.getElementById('reminderTimeWrap');
+            const reminderPreview = document.getElementById('reminderPreview');
 
-            const STORAGE_KEY = 'warm-planner-v1';
+            const STORAGE_KEY = 'warm-planner-v2';
             let todosByDate = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
             let currentDate = new Date();
             let selectedDate = formatDate(new Date());
@@ -796,12 +950,25 @@
             let pomodoroRemaining = pomodoroTotalSeconds;
             let pomodoroInterval = null;
             let pomodoroRunning = false;
+            let reminderCheckInterval = null;
 
             function formatDate(date) {
                 const y = date.getFullYear();
                 const m = String(date.getMonth() + 1).padStart(2, '0');
                 const d = String(date.getDate()).padStart(2, '0');
                 return `${y}-${m}-${d}`;
+            }
+
+            function formatTimeDisplay(isoString) {
+                try {
+                    const d = new Date(isoString);
+                    if (isNaN(d.getTime())) return '';
+                    const h = String(d.getHours()).padStart(2, '0');
+                    const m = String(d.getMinutes()).padStart(2, '0');
+                    return `${h}:${m}`;
+                } catch (e) {
+                    return '';
+                }
             }
 
             function showToast(msg, duration = 2000) {
@@ -831,9 +998,33 @@
                 } catch (e) {}
             }
 
+            function playReminderSound() {
+                try {
+                    const ctx = new(window.AudioContext || window.webkitAudioContext)();
+                    // 更长的旋律：四个音符，每个持续0.65秒，间隔0.25秒，总时长约1.4秒
+                    const notes = [660, 880, 1100, 880];
+                    notes.forEach((freq, i) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.value = freq;
+                        const startTime = ctx.currentTime + i * 0.25;
+                        const duration = 0.65;
+                        gain.gain.setValueAtTime(0.09, startTime);
+                        gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(startTime);
+                        osc.stop(startTime + duration + 0.05);
+                    });
+                } catch (e) {}
+            }
+
             function notifyUser(title, body) {
                 if ('Notification' in window && Notification.permission === 'granted') {
-                    new Notification(title, { body, icon: '📋' });
+                    try {
+                        new Notification(title, { body, icon: '📋', tag: 'reminder-' + Date.now() });
+                    } catch (e) {}
                 }
             }
 
@@ -852,6 +1043,19 @@
             function saveToStorage() {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(todosByDate));
             }
+
+            function updateReminderPreviewUI() {
+                if (reminderToggle.checked) {
+                    reminderTimeWrap.classList.remove('hidden');
+                    reminderPreview.classList.add('hidden');
+                } else {
+                    reminderTimeWrap.classList.add('hidden');
+                    reminderPreview.classList.add('hidden');
+                }
+            }
+
+            reminderToggle.addEventListener('change', updateReminderPreviewUI);
+            updateReminderPreviewUI();
 
             function updatePomodoroDisplay() {
                 const mins = Math.floor(pomodoroRemaining / 60);
@@ -923,6 +1127,24 @@
                     active.style.color = '#d4a853'; }
             }
 
+            function getDateReminderInfo(dateStr) {
+                const todos = todosByDate[dateStr] || [];
+                let hasActiveReminder = false;
+                let hasTriggeredReminder = false;
+                let activeCount = 0;
+                todos.forEach(t => {
+                    if (t.reminderTime && !t.reminderTriggered && !t.completed) {
+                        hasActiveReminder = true;
+                        activeCount++;
+                    }
+                    if (t.reminderTime && t.reminderTriggered) {
+                        hasTriggeredReminder = true;
+                    }
+                });
+                return { hasActiveReminder, hasTriggeredReminder, activeCount, hasAnyReminder: hasActiveReminder ||
+                        hasTriggeredReminder };
+            }
+
             function renderCalendar() {
                 const year = currentDate.getFullYear();
                 const month = currentDate.getMonth();
@@ -948,10 +1170,18 @@
                     const hasTodos = todosByDate[dateStr] && todosByDate[dateStr].length > 0;
                     const hasPending = hasTodos && todosByDate[dateStr].some(t => !t.completed);
                     const allDone = hasTodos && !hasPending;
+                    const reminderInfo = getDateReminderInfo(dateStr);
                     if (dateStr === today) cell.classList.add('today-cell');
                     if (dateStr === selectedDate && dateStr !== today) cell.classList.add('selected-cell');
                     if (hasPending) cell.classList.add('pending-cell');
                     if (allDone && !hasPending) cell.classList.add('done-cell');
+                    if (reminderInfo.hasActiveReminder) {
+                        cell.classList.add('reminder-cell');
+                        cell.title = `${reminderInfo.activeCount}个提醒待触发`;
+                    } else if (reminderInfo.hasTriggeredReminder && !reminderInfo.hasActiveReminder) {
+                        cell.classList.add('reminder-cell', 'reminder-triggered-cell');
+                        cell.title = '提醒已触发';
+                    }
                     cell.addEventListener('click', () => {
                         selectedDate = dateStr;
                         dateSelect.value = dateStr;
@@ -988,11 +1218,15 @@
                     const completed = todos.filter(t => t.completed).length;
                     const total = todos.length;
                     const percent = Math.round((completed / total) * 100);
+                    const reminderInfo = getDateReminderInfo(date);
                     const block = document.createElement('div');
                     block.className = 'card overflow-hidden animate-fade-up';
                     block.innerHTML = `
                 <div class="px-4 py-3 flex justify-between items-center flex-wrap gap-2" style="border-bottom:1px solid #f5f0ea;background:#fefcf9;">
-                  <h3 class="font-bold text-sm" style="color:${isToday ? '#f0977c' : '#4a4036'};">${dateLabel}</h3>
+                  <h3 class="font-bold text-sm flex items-center gap-2" style="color:${isToday ? '#f0977c' : '#4a4036'};">
+                    ${dateLabel}
+                    ${reminderInfo.hasActiveReminder ? `<span class="text-[10px] font-bold animate-gentle-pulse" style="color:#d4a853;" title="${reminderInfo.activeCount}个提醒"><i class="fas fa-bell"></i> ${reminderInfo.activeCount}</span>` : ''}
+                  </h3>
                   <div class="flex items-center gap-2">
                     <span class="text-[11px] font-semibold" style="color:#bfb5a8;">${completed}/${total}</span>
                     <div class="progress-track-warm" style="width:55px;">
@@ -1006,9 +1240,22 @@
                     const container = block.querySelector(`[data-date="${date}"]`);
                     todos.forEach((todo) => {
                         const realIndex = todosByDate[date].indexOf(todo);
+                        const hasReminder = !!todo.reminderTime;
+                        const reminderTriggered = todo.reminderTriggered;
+                        const reminderTimeStr = hasReminder ? formatTimeDisplay(todo.reminderTime) : '';
+                        const reminderBadgeClass = hasReminder ? (reminderTriggered ?
+                            'triggered' : 'active') : 'none';
+                        const reminderBadgeTitle = hasReminder ? (reminderTriggered ?
+                            `提醒已触发 (${reminderTimeStr})` : `提醒时间: ${reminderTimeStr} (点击取消)`) :
+                            '点击设置提醒';
+                        const reminderBadgeHTML = `
+                  <span class="reminder-badge ${reminderBadgeClass}" data-action="toggleReminder" data-date="${date}" data-index="${realIndex}" title="${reminderBadgeTitle}">
+                    <i class="fas ${reminderTriggered ? 'fa-bell-slash' : 'fa-bell'}"></i>
+                    ${hasReminder ? reminderTimeStr : ''}
+                  </span>`;
                         const row = document.createElement('div');
                         row.className =
-                            `todo-row-warm priority-${todo.priority==='high'?'high':todo.priority==='medium'?'medium':'low'}-warm ${todo.completed?'completed-warm':''}`;
+                            `todo-row-warm priority-${todo.priority==='high'?'high':todo.priority==='medium'?'medium':'low'}-warm ${todo.completed?'completed-warm':''} ${hasReminder && !reminderTriggered && !todo.completed ? 'reminder-active-row' : ''}`;
                         row.innerHTML = `
                   <div class="flex items-center gap-3 flex-1 min-w-0" data-action="toggle" data-date="${date}" data-index="${realIndex}">
                     <span class="text-base flex-shrink-0 transition-all duration-200" style="color:${todo.completed?'#8cbda5':'#d8cfc4'};">
@@ -1020,6 +1267,7 @@
                     </span>
                   </div>
                   <div class="flex items-center gap-1 flex-shrink-0 ml-2">
+                    ${reminderBadgeHTML}
                     <span class="text-[10px] px-2 py-0.5 rounded-full font-bold ${
                       todo.priority==='high'?'bg-[#fff5f5] text-[#d4837a] border border-[#fce0dc]':
                       todo.priority==='medium'?'bg-[#fef9f4] text-[#d4a853] border border-[#fef0e4]':
@@ -1066,6 +1314,13 @@
                 todayPending.textContent = todayPendingVal;
                 progressBar.style.width = `${todayPercent}%`;
                 progressPercent.textContent = `${todayPercent}%`;
+                const todayReminderInfo_data = getDateReminderInfo(today);
+                if (todayReminderInfo_data.hasActiveReminder && todayReminderInfo_data.activeCount > 0) {
+                    todayReminderInfo.classList.remove('hidden');
+                    todayReminderCount.textContent = todayReminderInfo_data.activeCount;
+                } else {
+                    todayReminderInfo.classList.add('hidden');
+                }
             }
 
             function addTodo() {
@@ -1073,6 +1328,8 @@
                 const dateVal = dateSelect.value;
                 const priority = prioritySelect.value;
                 const category = categorySelect.value;
+                const reminderEnabled = reminderToggle.checked;
+                const reminderTimeVal = reminderTimeInput.value;
                 if (!content) {
                     todoInput.classList.add('animate-wiggle');
                     setTimeout(() => todoInput.classList.remove('animate-wiggle'), 500);
@@ -1080,26 +1337,42 @@
                 }
                 if (!dateVal) { showToast('请选择日期！'); return; }
                 if (!todosByDate[dateVal]) todosByDate[dateVal] = [];
-                todosByDate[dateVal].push({
+                const newTodo = {
                     content,
                     completed: false,
                     priority,
                     category,
                     createdAt: new Date().toISOString()
-                });
+                };
+                if (reminderEnabled && reminderTimeVal) {
+                    newTodo.reminderTime = `${dateVal}T${reminderTimeVal}:00`;
+                    newTodo.reminderTriggered = false;
+                }
+                todosByDate[dateVal].push(newTodo);
                 saveToStorage();
                 renderCalendar();
                 renderTodos();
                 todoInput.value = '';
                 todoInput.focus();
                 beep(1000, 50);
-                showToast('✅ 计划已添加');
+                if (reminderEnabled && reminderTimeVal) {
+                    showToast('✅ 计划已添加，提醒已设置 ⏰');
+                } else {
+                    showToast('✅ 计划已添加');
+                }
+                reminderToggle.checked = false;
+                updateReminderPreviewUI();
+                reminderTimeInput.value = '09:00';
             }
 
             function toggleComplete(date, index) {
                 if (todosByDate[date] && todosByDate[date][index]) {
                     const wasDone = todosByDate[date][index].completed;
                     todosByDate[date][index].completed = !wasDone;
+                    if (!wasDone && todosByDate[date][index].reminderTime && !todosByDate[date][index]
+                        .reminderTriggered) {
+                        todosByDate[date][index].reminderTriggered = true;
+                    }
                     saveToStorage();
                     renderCalendar();
                     renderTodos();
@@ -1132,6 +1405,27 @@
                 renderTodos();
             }
 
+            function toggleReminder(date, index) {
+                if (!todosByDate[date] || !todosByDate[date][index]) return;
+                const todo = todosByDate[date][index];
+                if (todo.reminderTime) {
+                    delete todo.reminderTime;
+                    delete todo.reminderTriggered;
+                    saveToStorage();
+                    renderCalendar();
+                    renderTodos();
+                    showToast('🔕 提醒已取消');
+                } else {
+                    todo.reminderTime = `${date}T09:00:00`;
+                    todo.reminderTriggered = false;
+                    saveToStorage();
+                    renderCalendar();
+                    renderTodos();
+                    showToast('🔔 提醒已设置 (09:00)');
+                    beep(1000, 50);
+                }
+            }
+
             function clearAllCompleted() {
                 if (confirm('确定清除所有已完成的计划吗？此操作不可恢复。')) {
                     Object.keys(todosByDate).forEach(date => {
@@ -1142,6 +1436,59 @@
                     renderCalendar();
                     renderTodos();
                     showToast('🧹 已完成计划已清除');
+                }
+            }
+
+            function checkReminders(showToasts = true) {
+                const nowTimestamp = Date.now();
+                let triggeredAny = false;
+                Object.keys(todosByDate).forEach(date => {
+                    todosByDate[date].forEach(todo => {
+                        if (todo.reminderTime && !todo.reminderTriggered && !todo.completed) {
+                            const reminderTimestamp = new Date(todo.reminderTime).getTime();
+                            if (reminderTimestamp <= nowTimestamp) {
+                                todo.reminderTriggered = true;
+                                triggeredAny = true;
+                                if (showToasts) {
+                                    notifyUser('🔔 计划提醒', todo.content);
+                                }
+                            }
+                        }
+                    });
+                });
+                if (triggeredAny) {
+                    saveToStorage();
+                    renderCalendar();
+                    renderTodos();
+                    if (showToasts) {
+                        playReminderSound();
+                        showToast('🔔 有提醒到期了！查看列表~', 4000);
+                    }
+                }
+            }
+
+            function checkMissedRemindersOnLoad() {
+                const nowTimestamp = Date.now();
+                const cutoffTimestamp = nowTimestamp - 24 * 60 * 60 * 1000;
+                let missedCount = 0;
+                Object.keys(todosByDate).forEach(date => {
+                    todosByDate[date].forEach(todo => {
+                        if (todo.reminderTime && !todo.reminderTriggered && !todo.completed) {
+                            const reminderTimestamp = new Date(todo.reminderTime).getTime();
+                            if (reminderTimestamp <= nowTimestamp && reminderTimestamp >= cutoffTimestamp) {
+                                todo.reminderTriggered = true;
+                                missedCount++;
+                                notifyUser('🔔 错过的提醒', todo.content);
+                            } else if (reminderTimestamp < cutoffTimestamp) {
+                                todo.reminderTriggered = true;
+                            }
+                        }
+                    });
+                });
+                if (missedCount > 0) {
+                    saveToStorage();
+                    playReminderSound();
+                    showToast(`📬 你有 ${missedCount} 个错过的提醒`, 4000);
                 }
             }
 
@@ -1187,6 +1534,7 @@
                 if (action === 'delete') deleteTodo(date, index);
                 if (action === 'moveUp') moveTodo(date, index, -1);
                 if (action === 'moveDown') moveTodo(date, index, 1);
+                if (action === 'toggleReminder') toggleReminder(date, index);
             });
 
             addBtn.addEventListener('click', addTodo);
@@ -1229,12 +1577,26 @@
                 if (e.ctrlKey && e.key === 'k') { e.preventDefault();
                     searchInput.focus(); }
             });
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible') {
+                    checkReminders(true);
+                }
+            });
+
+            function startReminderCheckInterval() {
+                if (reminderCheckInterval) clearInterval(reminderCheckInterval);
+                reminderCheckInterval = setInterval(() => {
+                    checkReminders(true);
+                }, 30000);
+            }
 
             dateSelect.value = today;
             updatePomodoroDisplay();
             requestNotificationPermission();
+            checkMissedRemindersOnLoad();
             renderCalendar();
             renderTodos();
+            startReminderCheckInterval();
         })();
     </script>
 </body>
